@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Srimaja Wealth | History</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <div class="background-gradient"></div>
+    
+    <div class="app-layout">
+        <aside class="glass-panel sidebar">
+            <div class="brand">
+                <h2>Srimaja.</h2>
+            </div>
+            <ul class="nav-menu">
+                <li onclick="window.location.href='dashboard.html'"><i class="fas fa-home"></i> Dashboard</li>
+                <li onclick="window.location.href='portfolio.html'"><i class="fas fa-wallet"></i> Portfolio</li>
+                <li onclick="window.location.href='analytics.html'"><i class="fas fa-chart-pie"></i> Analytics</li>
+                <li class="active" onclick="window.location.href='history.html'"><i class="fas fa-history"></i> History</li>
+                <li onclick="window.location.href='settings.html'"><i class="fas fa-cog"></i> Settings</li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="index.html" class="btn-back"><i class="fas fa-arrow-left"></i> Back to Home</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="search-bar glass-panel">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search transactions...">
+                </div>
+                <div class="profile glass-panel">
+                    <img src="https://ui-avatars.com/api/?name=Radya&background=random" alt="Profile">
+                    <span>Radya</span>
+                </div>
+            </header>
+
+            <div class="grid-layout">
+                <div class="span-full" style="margin-bottom: -1rem;">
+                    <h2 style="font-weight: 400;">Transaction History</h2>
+                </div>
+
+                <div class="glass-panel table-container span-full" style="min-height: 500px;">
+                    
+                    <div class="chart-header" style="margin-bottom: 1.5rem;">
+                        <div class="timeframe-controls" id="filterControls">
+                            <button class="active" onclick="filterTable('all')">All</button>
+                            <button onclick="filterTable('buy')">Buys</button>
+                            <button onclick="filterTable('sell')">Sells</button>
+                            <button onclick="filterTable('deposit')">Deposits</button>
+                        </div>
+                        <button class="btn-secondary" style="font-size: 0.9rem;"><i class="fas fa-download"></i> Export CSV</button>
+                    </div>
+
+                    <div style="overflow-x: auto;">
+                        <table class="glass-table" id="historyTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Asset</th>
+                                    <th>Type</th>
+                                    <th>Amount (IDR)</th>
+                                    <th>Qty</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr data-type="buy">
+                                    <td style="color: #94a3b8;">24 Feb 2026</td>
+                                    <td><strong>Bitcoin (BTC)</strong></td>
+                                    <td><span class="badge buy">Buy</span></td>
+                                    <td>Rp 15.000.000</td>
+                                    <td>0.015 BTC</td>
+                                    <td><span style="color: #4ade80;"><i class="fas fa-check-circle"></i> Done</span></td>
+                                </tr>
+                                <tr data-type="sell">
+                                    <td style="color: #94a3b8;">20 Feb 2026</td>
+                                    <td><strong>Astra (ASII)</strong></td>
+                                    <td><span class="badge sell" style="background: rgba(248, 113, 113, 0.2); color: #f87171; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem;">Sell</span></td>
+                                    <td>Rp 5.200.000</td>
+                                    <td>10 Lots</td>
+                                    <td><span style="color: #4ade80;"><i class="fas fa-check-circle"></i> Done</span></td>
+                                </tr>
+                                <tr data-type="buy">
+                                    <td style="color: #94a3b8;">15 Feb 2026</td>
+                                    <td><strong>Physical Gold</strong></td>
+                                    <td><span class="badge buy">Buy</span></td>
+                                    <td>Rp 13.500.000</td>
+                                    <td>10 Grams</td>
+                                    <td><span style="color: #4ade80;"><i class="fas fa-check-circle"></i> Done</span></td>
+                                </tr>
+                                <tr data-type="deposit">
+                                    <td style="color: #94a3b8;">01 Feb 2026</td>
+                                    <td><strong>IDR Wallet</strong></td>
+                                    <td><span class="badge deposit" style="background: rgba(59, 130, 246, 0.2); color: #3b82f6; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem;">Deposit</span></td>
+                                    <td>Rp 50.000.000</td>
+                                    <td>-</td>
+                                    <td><span style="color: #4ade80;"><i class="fas fa-check-circle"></i> Done</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

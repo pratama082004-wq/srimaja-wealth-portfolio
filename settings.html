@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Srimaja Wealth | Settings</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <div class="background-gradient"></div>
+    
+    <div class="app-layout">
+        <aside class="glass-panel sidebar">
+            <div class="brand">
+                <h2>Srimaja.</h2>
+            </div>
+            <ul class="nav-menu">
+                <li onclick="window.location.href='dashboard.html'"><i class="fas fa-home"></i> Dashboard</li>
+                <li onclick="window.location.href='portfolio.html'"><i class="fas fa-wallet"></i> Portfolio</li>
+                <li onclick="window.location.href='analytics.html'"><i class="fas fa-chart-pie"></i> Analytics</li>
+                <li onclick="window.location.href='history.html'"><i class="fas fa-history"></i> History</li>
+                <li class="active" onclick="window.location.href='settings.html'"><i class="fas fa-cog"></i> Settings</li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="index.html" class="btn-back"><i class="fas fa-arrow-left"></i> Back to Home</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="search-bar glass-panel" style="visibility: hidden;">
+                    </div>
+                <div class="profile glass-panel">
+                    <img src="https://ui-avatars.com/api/?name=Radya&background=random" alt="Profile">
+                    <span>Radya</span>
+                </div>
+            </header>
+
+            <div class="grid-layout">
+                <div class="span-full" style="margin-bottom: -1rem;">
+                    <h2 style="font-weight: 400;">Account Settings</h2>
+                </div>
+
+                <div class="glass-panel span-2" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <h3>Profile Information</h3>
+                    <div style="display: flex; align-items: center; gap: 1.5rem;">
+                        <img src="https://ui-avatars.com/api/?name=Radya&background=random&size=100" alt="Profile Large" style="border-radius: 50%; border: 3px solid #8b5cf6;">
+                        <div>
+                            <h3 style="font-size: 1.5rem;">Radya</h3>
+                            <p style="color: #94a3b8; margin-bottom: 0.5rem;">Founder & Engineer</p>
+                            <button class="btn-secondary" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">Change Avatar</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label style="color: #94a3b8; font-size: 0.9rem;">Email Address</label>
+                        <input type="email" value="radya@srimaja.com" disabled class="glass-input">
+                    </div>
+                    <div class="form-group">
+                        <label style="color: #94a3b8; font-size: 0.9rem;">Phone Number</label>
+                        <input type="text" value="+62 812-3456-7890" class="glass-input">
+                    </div>
+                    <button class="btn-primary" style="width: fit-content; margin-top: 1rem;">Save Changes</button>
+                </div>
+
+                <div class="glass-panel span-2" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    
+                    <h3>Preferences</h3>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: rgba(255,255,255,0.02); border-radius: 12px;">
+                        <div>
+                            <p style="font-weight: 600;">Email Notifications</p>
+                            <span style="font-size: 0.8rem; color: #94a3b8;">Receive daily portfolio updates</span>
+                        </div>
+                        <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: rgba(255,255,255,0.02); border-radius: 12px;">
+                        <div>
+                            <p style="font-weight: 600;">SMS Alerts</p>
+                            <span style="font-size: 0.8rem; color: #94a3b8;">For significant price movements</span>
+                        </div>
+                        <div class="toggle-switch" onclick="toggleSwitch(this)"></div>
+                    </div>
+
+                    <h3 style="margin-top: 1rem;">Security</h3>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: rgba(255,255,255,0.02); border-radius: 12px;">
+                        <div>
+                            <p style="font-weight: 600;">Two-Factor Authentication (2FA)</p>
+                            <span style="font-size: 0.8rem; color: #4ade80;"><i class="fas fa-shield-alt"></i> Enabled</span>
+                        </div>
+                        <button class="btn-secondary" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">Manage</button>
+                    </div>
+                    <button class="btn-secondary" style="width: 100%; border: 1px solid rgba(248,113,113,0.3); color: #f87171; background: transparent;">Change Password</button>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

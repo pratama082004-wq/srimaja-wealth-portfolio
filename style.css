@@ -1,0 +1,414 @@
+@import url('https://fonts.googleapis.com/css2?family=Product+Sans:wght@300;400;600&family=Poppins:wght@300;400;600&display=swap');
+
+/* RESET DASAR */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Font ala Google */
+    font-family: 'Poppins', sans-serif; 
+}
+
+body {
+    background-color: #121212; /* Dark Mode Google */
+    color: #e8eaed; /* Teks putih keabu-abuan Google */
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Background Gradien Menyala (Google Colors Vibe) */
+.background-gradient {
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    /* Campuran Biru dan Gelap */
+    background: radial-gradient(circle at center, rgba(66, 133, 244, 0.15) 0%, rgba(234, 67, 53, 0.05) 30%, #121212 60%);
+    animation: rotateGradient 25s linear infinite;
+    z-index: -1;
+}
+
+@keyframes rotateGradient {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Glass Panel Ala Google Modern */
+.glass-panel {
+    background: rgba(32, 33, 36, 0.6); /* Warna card Google Dark */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.glass-panel:hover {
+    border-color: rgba(66, 133, 244, 0.3); /* Hover glow biru Google */
+    box-shadow: 0 8px 32px rgba(66, 133, 244, 0.1);
+}
+
+/* --- DASHBOARD & LAYOUT STYLES --- */
+.dashboard-body { padding: 1rem; }
+.app-layout { display: flex; min-height: 95vh; gap: 1.5rem; max-width: 1400px; margin: 0 auto; }
+.sidebar { width: 260px; display: flex; flex-direction: column; }
+
+.brand h2 {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    /* Gradien 4 Warna Google */
+    background: linear-gradient(to right, #4285F4, #EA4335, #FBBC05, #34A853);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 600;
+}
+
+.nav-menu { list-style: none; flex: 1; }
+.nav-menu li { padding: 1rem; margin-bottom: 0.5rem; border-radius: 12px; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; gap: 1rem; color: #9aa0a6; }
+.nav-menu li:hover, .nav-menu li.active {
+    background: rgba(66, 133, 244, 0.1);
+    color: #4285F4; /* Biru Google */
+    font-weight: 600;
+}
+
+.sidebar-footer { margin-top: auto; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.05); }
+.btn-back { display: flex; align-items: center; gap: 0.8rem; color: #EA4335; text-decoration: none; padding: 0.8rem; border-radius: 12px; transition: 0.3s; }
+.btn-back:hover { background: rgba(234, 67, 53, 0.1); }
+
+/* Main Content */
+.main-content { flex: 1; display: flex; flex-direction: column; gap: 1.5rem; }
+.topbar { display: flex; justify-content: space-between; height: 60px; }
+.search-bar { display: flex; align-items: center; gap: 1rem; padding: 0.5rem 1.5rem; width: 350px; border-radius: 30px; }
+.search-bar input { background: transparent; border: none; color: #e8eaed; outline: none; width: 100%; }
+.profile { display: flex; align-items: center; gap: 1rem; padding: 0.5rem 1rem; border-radius: 30px; }
+.profile img { width: 35px; border-radius: 50%; border: 2px solid #4285F4; }
+
+/* Grid System */
+.grid-layout { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.span-2 { grid-column: span 2; }
+.span-full { grid-column: 1 / -1; }
+
+.balance-card h2 { font-size: 2.5rem; margin: 1rem 0; color: #fff; }
+.trend.up { color: #34A853; font-size: 0.9rem; } /* Hijau Google */
+.trend.down { color: #EA4335; font-size: 0.9rem; } /* Merah Google */
+
+.actions { display: flex; gap: 0.5rem; }
+.btn-primary, .btn-secondary { padding: 0.6rem 1.2rem; border-radius: 12px; border: none; cursor: pointer; font-weight: 600; transition: all 0.3s; display: flex; align-items: center; gap: 0.5rem; }
+
+/* Tombol Biru Menyala */
+.btn-primary { 
+    background: #4285F4; 
+    color: white; 
+    box-shadow: 0 0 15px rgba(66, 133, 244, 0.4);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 25px rgba(66, 133, 244, 0.6); }
+.btn-secondary { background: rgba(255, 255, 255, 0.05); color: #e8eaed; border: 1px solid rgba(255,255,255,0.1); }
+.btn-secondary:hover { background: rgba(255, 255, 255, 0.1); }
+
+/* Asset Cards */
+.asset-info { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.icon-box { width: 40px; height: 40px; border-radius: 10px; display: flex; justify-content: center; align-items: center; font-size: 1.2rem; }
+.icon-box.gold { background: rgba(251, 188, 5, 0.2); color: #FBBC05; } /* Kuning Google */
+.icon-box.btc { background: rgba(234, 67, 53, 0.2); color: #EA4335; } /* Merah Google */
+
+/* Chart & Canvas */
+.chart-wrapper { display: flex; flex-direction: column; }
+.chart-header { display: flex; justify-content: space-between; margin-bottom: 1rem; }
+.canvas-container { position: relative; height: 300px; width: 100%; }
+
+.timeframe-controls button { background: transparent; border: 1px solid rgba(255,255,255,0.1); color: #9aa0a6; padding: 0.4rem 1rem; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+.timeframe-controls button.active, .timeframe-controls button:hover {
+    background: rgba(66, 133, 244, 0.15);
+    color: #4285F4;
+    border-color: #4285F4;
+}
+
+/* Tabel (History) */
+.glass-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+.glass-table th, .glass-table td { padding: 1rem; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.05); color: #e8eaed; }
+.glass-table th { color: #9aa0a6; font-weight: 600; }
+.badge.buy { background: rgba(52, 168, 83, 0.2); color: #34A853; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem; }
+
+/* Settings Form */
+.form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.glass-input { background: rgba(0, 0, 0, 0.2); border: 1px solid rgba(255, 255, 255, 0.1); color: #fff; padding: 0.8rem 1rem; border-radius: 10px; outline: none; transition: 0.3s; }
+.glass-input:focus { border-color: #4285F4; box-shadow: 0 0 10px rgba(66, 133, 244, 0.3); }
+
+/* Toggle Switch */
+.toggle-switch { width: 45px; height: 24px; background: rgba(255, 255, 255, 0.1); border-radius: 20px; position: relative; cursor: pointer; transition: 0.3s ease; }
+.toggle-switch::before { content: ''; position: absolute; width: 18px; height: 18px; background: #fff; border-radius: 50%; top: 3px; left: 3px; transition: 0.3s ease; }
+.toggle-switch.active { background: #4285F4; box-shadow: 0 0 10px rgba(66, 133, 244, 0.5); }
+.toggle-switch.active::before { transform: translateX(21px); }
+
+/* --- LANDING PAGE STYLES --- */
+.landing-body { overflow: hidden; }
+.glass-nav { display: flex; justify-content: space-between; padding: 1.5rem 5%; z-index: 10; position: relative; }
+.nav-links a { color: #e8eaed; text-decoration: none; margin-left: 2rem; transition: color 0.3s; }
+.nav-links a:hover { color: #4285F4; }
+.hero-section { height: 80vh; display: flex; justify-content: center; align-items: center; position: relative; z-index: 10; }
+.hero-content { text-align: center; max-width: 800px; padding: 3rem; }
+.hero-title { font-size: 4.5rem; margin-bottom: 1rem; font-weight: 600; }
+/* Teks Gradien 4 Warna Google di Landing Page */
+.hero-title span { background: linear-gradient(to right, #4285F4, #EA4335, #FBBC05, #34A853); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-subtitle { color: #9aa0a6; margin-bottom: 2rem; font-size: 1.2rem; }
+.btn-glow { display: inline-flex; background: #4285F4; color: white; padding: 1rem 2.5rem; border-radius: 30px; text-decoration: none; box-shadow: 0 0 25px rgba(66, 133, 244, 0.5); font-weight: 600; transition: 0.3s; }
+.btn-glow:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 0 35px rgba(66, 133, 244, 0.8); }
+
+/* Bola Kaca Melayang (Google Colors) */
+.glass-orb { position: absolute; border-radius: 50%; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); animation: float 6s ease-in-out infinite; z-index: 1; }
+.orb-1 { width: 300px; height: 300px; top: -100px; left: -50px; background: radial-gradient(circle, rgba(66, 133, 244, 0.2), transparent); border: 1px solid rgba(66, 133, 244, 0.1); } /* Biru */
+.orb-2 { width: 200px; height: 200px; bottom: 50px; right: 10%; background: radial-gradient(circle, rgba(234, 67, 53, 0.2), transparent); border: 1px solid rgba(234, 67, 53, 0.1); animation-delay: -2s; } /* Merah */
+.orb-3 { width: 150px; height: 150px; top: 30%; left: 20%; background: radial-gradient(circle, rgba(251, 188, 5, 0.2), transparent); border: 1px solid rgba(251, 188, 5, 0.1); animation-delay: -4s; } /* Kuning */
+@keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-20px); } }
+
+/* --- TAMBAHAN KEREN UNTUK LANDING PAGE --- */
+
+/* 1. Pola Background Tech Halus */
+.background-pattern {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px; /* Ukuran kotak grid */
+    z-index: -1;
+    mask-image: radial-gradient(circle at center, black 40%, transparent 100%); /* Memudar di pinggir */
+}
+
+/* 2. Card Utama yang Lebih "Menyala" dan 3D */
+.hero-card-glow {
+    position: relative;
+    /* Border gradien 4 warna Google yang bergerak */
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    
+    /* Properti untuk efek 3D Tilt */
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+/* Efek border menyala menggunakan pseudo-element */
+.hero-card-glow::after {
+    content: '';
+    position: absolute;
+    top: -2px; bottom: -2px;
+    left: -2px; right: -2px;
+    background: linear-gradient(45deg, #4285F4, #EA4335, #FBBC05, #34A853);
+    z-index: -1;
+    border-radius: 22px; /* Sedikit lebih besar dari border-radius card asli */
+    animation: borderRotate 5s linear infinite;
+    filter: blur(8px); /* Efek glow pendar */
+    opacity: 0.6;
+}
+
+@keyframes borderRotate {
+    0% { filter: hue-rotate(0deg) blur(8px); }
+    100% { filter: hue-rotate(360deg) blur(8px); }
+}
+
+/* Membuat elemen di dalam card terasa timbul saat di-tilt */
+.hero-card-glow .hero-title,
+.hero-card-glow .btn-glow,
+.hero-card-glow .badge-new {
+    transform: translateZ(30px); /* Efek kedalaman 3D */
+}
+.hero-card-glow .hero-subtitle {
+    transform: translateZ(20px);
+}
+
+/* 3. Update Bola Cahaya (Lebih Banyak & Vibrant) */
+.glass-orb {
+    /* Update agar warnanya lebih "Google" dan tegas */
+    box-shadow: inset 0 0 20px rgba(255,255,255,0.05);
+}
+
+.orb-1 { /* Biru Besar */
+    width: 350px; height: 350px; top: -120px; left: -80px;
+    background: radial-gradient(circle, rgba(66, 133, 244, 0.3), transparent 70%);
+    border-color: rgba(66, 133, 244, 0.2);
+    animation-duration: 12s;
+}
+.orb-2 { /* Merah Kanan Bawah */
+    width: 250px; height: 250px; bottom: 20px; right: 5%;
+    background: radial-gradient(circle, rgba(234, 67, 53, 0.3), transparent 70%);
+    border-color: rgba(234, 67, 53, 0.2);
+    animation-delay: -3s; animation-duration: 15s;
+}
+.orb-3 { /* Kuning Kiri Tengah */
+    width: 180px; height: 180px; top: 40%; left: 15%;
+    background: radial-gradient(circle, rgba(251, 188, 5, 0.25), transparent 70%);
+    border-color: rgba(251, 188, 5, 0.2);
+    animation-delay: -5s; animation-duration: 18s;
+}
+.orb-4 { /* Hijau Kanan Atas (Baru) */
+    width: 200px; height: 200px; top: 10%; right: 20%;
+    background: radial-gradient(circle, rgba(52, 168, 83, 0.25), transparent 70%);
+    border-color: rgba(52, 168, 83, 0.2);
+    animation-delay: -1s; animation-duration: 10s;
+    z-index: 0; /* Di belakang card */
+}
+.orb-5 { /* Biru Kecil Tengah Bawah (Baru) */
+    width: 120px; height: 120px; bottom: 15%; left: 40%;
+    background: radial-gradient(circle, rgba(66, 133, 244, 0.3), transparent 70%);
+    border-color: rgba(66, 133, 244, 0.2);
+    animation-delay: -7s; animation-duration: 20s;
+}
+
+/* =========================================
+   REMASTERED LANDING PAGE (CINEMATIC PRO)
+   ========================================= */
+
+.landing-body-pro {
+    background-color: #000000; /* Hitam pekat agar neon menyala maksimal */
+    color: #ffffff;
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+}
+
+/* 1. Efek Aurora Google Background */
+.aurora-bg {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 0;
+    overflow: hidden;
+    filter: blur(80px); /* Kunci efek menyebar */
+}
+
+.aurora-glow {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: auroraMove 12s alternate infinite ease-in-out;
+}
+
+.aurora-glow.blue { width: 40vw; height: 40vw; background: #4285F4; top: -10%; left: -10%; }
+.aurora-glow.red { width: 35vw; height: 35vw; background: #EA4335; bottom: -10%; right: -5%; animation-delay: -3s; }
+.aurora-glow.yellow { width: 30vw; height: 30vw; background: #FBBC05; top: 40%; left: 30%; animation-delay: -6s; opacity: 0.3; }
+.aurora-glow.green { width: 45vw; height: 45vw; background: #34A853; bottom: 20%; left: -20%; animation-delay: -9s; opacity: 0.2; }
+
+@keyframes auroraMove {
+    0% { transform: scale(1) translate(0, 0); }
+    50% { transform: scale(1.2) translate(5%, 5%); }
+    100% { transform: scale(0.9) translate(-5%, -5%); }
+}
+
+/* 2. Navbar & Logo Raksasa */
+.nav-pro {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 5%;
+}
+
+/* LOGO SRIMAJA - BESAR DAN BOLD */
+.logo-pro {
+    font-size: 2.8rem; /* Ukuran dibesarkan drastis */
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #ffffff;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.logo-pro .dot {
+    color: #4285F4; /* Titik biru menyala */
+    text-shadow: 0 0 15px rgba(66, 133, 244, 0.8);
+}
+
+.nav-links-pro { display: flex; gap: 2.5rem; }
+.nav-links-pro a { color: #9aa0a6; text-decoration: none; font-weight: 500; font-size: 1.1rem; transition: 0.3s; }
+.nav-links-pro a:hover { color: #ffffff; text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+
+.btn-nav-login {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    padding: 0.6rem 1.5rem;
+    border-radius: 30px;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+.btn-nav-login:hover { background: #4285F4; border-color: #4285F4; }
+
+/* 3. Hero Section (Konten Utama) */
+.hero-pro {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 75vh;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.badge-pro {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.6rem 1.2rem;
+    border-radius: 30px;
+    color: #e8eaed;
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(10px);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* TEKS JUDUL RAKSASA */
+.title-pro {
+    font-size: 6.5rem; /* Sangat besar ala Apple/Google */
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -3px;
+    margin-bottom: 1.5rem;
+}
+
+.gradient-text-pro {
+    /* Gradien 4 Warna Google pada teks Srimaja */
+    background: linear-gradient(90deg, #4285F4, #EA4335, #FBBC05, #34A853);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0px 4px 15px rgba(66, 133, 244, 0.3));
+}
+
+.subtitle-pro {
+    font-size: 1.3rem;
+    color: #9aa0a6;
+    max-width: 700px;
+    margin: 0 auto 3rem auto;
+    line-height: 1.6;
+    font-weight: 300;
+}
+
+/* Tombol Action Menyala */
+.btn-glow-pro {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: #4285F4;
+    color: white;
+    padding: 1.2rem 3rem;
+    border-radius: 40px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 0 30px rgba(66, 133, 244, 0.5), inset 0 0 10px rgba(255,255,255,0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-glow-pro:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 50px rgba(66, 133, 244, 0.8), inset 0 0 15px rgba(255,255,255,0.5);
+}
